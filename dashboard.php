@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-// Control de seguridad: si no hay sesión iniciada, al login.
+// si no inicias sesion te manda al index.pxp
 if (!isset($_SESSION['usuario'])) {
     header("Location: index.php");
     exit();
@@ -17,8 +17,7 @@ if (!isset($_SESSION['usuario'])) {
     <h1>Bienvenido, <?php echo $_SESSION['usuario']; ?></h1>
     <hr>
 
-    <?php 
-    // LÓGICA DE PERMISOS: Solo el admin ve el mensaje de confirmación
+    <?php
     if ($_SESSION['rol'] === 'admin') {
         echo "<div style='color: green; font-weight: bold; margin-bottom: 20px;'>
                 Tienes permisos de administrador para gestionar la web.
@@ -31,13 +30,13 @@ if (!isset($_SESSION['usuario'])) {
         <form action="#" method="POST">
             <label>Nombre del ítem:</label><br>
             <input type="text" name="item" required><br><br>
-            
+
             <label>Categoría:</label><br>
             <select name="categoria">
                 <option value="web">Web</option>
                 <option value="servidor">Servidor</option>
             </select><br><br>
-            
+
             <button type="submit">Enviar Datos</button>
         </form>
     </section>
