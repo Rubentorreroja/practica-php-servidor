@@ -21,7 +21,7 @@ if (!isset($_SESSION['usuario'])) {
     // LÓGICA DE PERMISOS: Solo el admin ve el mensaje de confirmación
     if ($_SESSION['rol'] === 'admin') {
         echo "<div style='color: green; font-weight: bold; margin-bottom: 20px;'>
-                ✅ Tienes permisos de administrador para gestionar la web.
+                Tienes permisos de administrador para gestionar la web.
               </div>";
     }
     ?>
